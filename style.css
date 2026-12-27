@@ -1,0 +1,343 @@
+@font-face {
+  font-family: Golos;
+  src: url("golos.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: JP;
+  src: url("jp.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+:root {
+  --ink: #121213;
+  --paper: #f8f7f2;
+  --orange: #ff5019;
+  --unit: min(1vw, 18px);
+  --nav-h: clamp(80px, 7.2vw, 116px);
+  --strip: clamp(54px, 4.65vw, 82px);
+  --space: calc(var(--unit) * 5.2);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.36 Golos, Arial, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+[hidden] { display: none !important }
+::selection { color: white; background: #d33f0f }
+a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { font: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+a:focus-visible, button:focus-visible { outline: 3px solid #264afa; outline-offset: 4px }
+img, svg { display: block }
+svg { width: 1.35em; height: 1.35em; flex: none }
+[lang=ja] { font-family: JP, sans-serif; font-weight: 900 }
+.wrap { width: 89.6%; max-width: 1613px; margin-inline: auto }
+.icons { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.ne { transform: rotate(-45deg) }
+.down { transform: rotate(90deg) }
+.up { transform: rotate(-90deg) }
+
+/* Masthead */
+.masthead, footer, nav, .brand, .pill, footer a, .location {
+  display: flex;
+  align-items: center;
+}
+.masthead, footer {
+  justify-content: space-between;
+  height: var(--nav-h);
+  font-size: clamp(15px, 1.14vw, 20px);
+  font-weight: 580;
+}
+.masthead { position: relative; z-index: 4; border-bottom: 1px solid #191918 }
+.brand { gap: .26em; font-weight: 900; font-size: clamp(25px,2.4vw,44px); text-transform: uppercase; line-height: 1 }
+.brand span { letter-spacing: -.035em; transform: skewX(-10deg) scaleX(1.03); transform-origin: left center }
+.brand img { width: 1.2em; height: 1.2em }
+nav { gap: calc(var(--unit) * 3); position: absolute; left: 50%; transform: translateX(-50%) }
+nav a { transition: color .18s; white-space: nowrap; padding-block: 12px }
+.short, .menu { display: none }
+.pill {
+  width: fit-content;
+  gap: 1.35em;
+  justify-content: center;
+  font-weight: 620;
+  line-height: 1.1;
+  border-radius: 999px;
+  padding: .92em 1.5em;
+  transition: background .22s, color .22s;
+}
+.dark { background: var(--ink); color: #fff }
+.hot { background: var(--orange); font-size: clamp(17px,1.35vw,25px); gap: 2em; padding: 1em 1.6em }
+.pill svg { transition: translate .22s }
+
+/* Cover */
+.cover { overflow: hidden }
+.spread {
+  position: relative;
+  height: clamp(calc(48.5 * var(--unit)), 100svh - var(--nav-h) - var(--strip), calc(60 * var(--unit)));
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+}
+.cover-copy { position: relative; z-index: 2; width: 47.4%; pointer-events: none }
+.cover-copy > * { pointer-events: auto }
+.location {
+  font-size: clamp(16px,1.35vw,25px);
+  letter-spacing: -.04em;
+  font-weight: 620;
+  gap: .32em;
+  margin-bottom: calc(1.9 * var(--unit));
+}
+.location svg { color: var(--orange); width: 1.22em; height: 1.22em; margin-left: -.1em }
+h1 { position: relative }
+h1 img { height: auto; width: 100% }
+.sticker {
+  position: absolute; top: 37%; left: 81%;
+  transform: rotate(-10deg);
+  background: var(--orange);
+  color: white;
+  font-size: calc(2.42 * var(--unit));
+  line-height: 1.1;
+  padding: .18em .19em .24em .2em;
+  border-radius: .18em;
+  letter-spacing: -.075em;
+  box-shadow: 0 0 0 .11em var(--paper), 0 0 0 .145em var(--orange);
+}
+.cover-copy p {
+  margin: calc(2.1 * var(--unit)) 0;
+  max-width: 21em;
+  text-wrap: balance;
+  font-size: clamp(20px,1.78vw,33px);
+  line-height: 1.2;
+  letter-spacing: -.033em;
+}
+.editorial {
+  position: absolute; inset: 0 calc(-1 * var(--space)) 0 46.5%;
+  --spot: var(--orange);
+  isolation: isolate;
+}
+.sun {
+  position: absolute;
+  width: 104%; aspect-ratio: 1;
+  left: 9%; top: 11%;
+  border-radius: 50%;
+  background: var(--spot);
+}
+.sun::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle,#fff 1px,transparent 1.25px) 0 0 / 6px 6px;
+  mask-image: linear-gradient(14deg,black,transparent 49%);
+  opacity: .8;
+}
+.hero-art {
+  pointer-events: none; user-select: none;
+  position: absolute;
+  width: 103%; min-width: 500px;
+  max-width: 1100px;
+  height: auto;
+  top: 3.2%; left: 7.5%;
+}
+.flash { position: absolute; pointer-events: none }
+.big { top: 12.5%; left: 3.2%; width: 8.6%; height: auto; aspect-ratio: 1; transform: rotate(9deg) }
+.little { top: 10.1%; left: 10.5%; width: 3.8%; height: auto; aspect-ratio: 1; transform: rotate(8deg) }
+.issue {
+  position: absolute; right: 9.5%; top: 0; display: grid; background: var(--ink); color: var(--paper); padding: 1em .55em 1.2em;
+  justify-items: center; gap: .72em; font-size: clamp(13px,1.08vw,20px);
+  pointer-events: none;
+}
+.issue span { writing-mode: vertical-rl; letter-spacing: .12em; line-height: 1 }
+
+.band, .band div {
+  display: flex; flex: none; align-items: center;
+  gap: 2.3em;
+}
+.band {
+  justify-content: center; overflow: hidden;
+  color: var(--paper); background: var(--ink);
+  height: var(--strip); text-transform: uppercase;
+  white-space: nowrap; font-size: clamp(17px,1.5vw,27px);
+  letter-spacing: -.015em;
+}
+.band b { font-weight: 740 }
+.band img { width: 1.34em; height: 1.34em }
+.band span { font-size: .97em; letter-spacing: .08em }
+
+/* Collection and illustrations */
+h2, h3 { font-weight: 780; letter-spacing: -.043em; line-height: .98 }
+h2 { font-size: clamp(46px,5.25vw,96px) }
+h2 span { color: var(--orange) }
+.art-section { overflow: hidden }
+.art-section .wrap { position: relative; display: flex; align-items: center }
+.story { background: #e7effe; --spot: #90b4ff }
+.story .wrap { justify-content: flex-end; min-height: calc(44 * var(--unit)) }
+.story h2 { margin-bottom: .48em }
+.story-copy { width: 52%; padding-block: calc(6 * var(--unit)) }
+.story-copy p { max-width: 32em; text-wrap: pretty }
+.art-layer { position: absolute; width: 49%; inset: auto auto 0 calc(-1 * var(--space)); height: 100%; pointer-events: none }
+.art-layer img { position: absolute; width: 100%; height: auto; bottom: -17%; left: -5% }
+.story .art-layer img { transform: scaleX(-1); clip-path: ellipse(56% 68% at 57% 47%) }
+.story .sun { width: 110%; left: -20%; top: auto; bottom: -23% }
+.story .big { left: 76%; top: 16%; color: #2958c8 }
+.story p, .section-head p, .ticket {
+  font-size: clamp(18px,1.48vw,26px);
+  line-height: 1.4; letter-spacing: -.025em; font-weight: 460;
+}
+.story p + p { margin-top: 1em }
+.series { --spot: #5addcb }
+.series .wrap { min-height: calc(42 * var(--unit)) }
+.series-copy { width: 61%; padding-block: calc(5.4 * var(--unit)) }
+.series h2 { font-size: clamp(36px,4.35vw,78px) }
+.series p { font-size: clamp(15px,1.19vw,22px); letter-spacing: -.015em }
+#example-list { margin-top: 1.15em }
+.series-copy p:last-child { color: #575757; font-weight: 450; max-width: 34em }
+.series ul { list-style: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: .85em; padding: 0; margin: 1.6em 0; font-size: clamp(19px,1.72vw,32px); font-weight: 590; letter-spacing: -.035em }
+.series li { display: flex; align-items: center; gap: .47em }
+.series li::before { content: ''; width: .84em; height: .84em; flex: none; background: url('mark.svg') center/contain no-repeat }
+.series .art-layer { inset: 0 calc(-1 * var(--space)) 0 auto; width: 40% }
+.series .sun { left: 8%; width: 118%; top: auto; bottom: -18% }
+.series .art-layer img { left: 8%; top: auto; bottom: -5%; width: 109%; clip-path: ellipse(66% 64% at 66% 54%) }
+.series .big { left: 1%; top: 23% }
+.series .little { left: 8%; top: 19% }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: calc(3 * var(--unit)) }
+.section-head p { font-size: clamp(16px,1.24vw,22px); max-width: 27em }
+
+/* Ticket */
+.visit { padding: calc(6 * var(--unit)) 0; background: var(--orange) }
+#demo-note { border-left: 2px solid; padding-left: 1em; font-weight: 560 }
+.ticket {
+  display: grid; grid-template-columns: 1.4fr 1fr .85fr;
+  background: var(--paper); position: relative;
+}
+.ticket > div { padding: calc(3 * var(--unit)); position: relative }
+h3 { font-size: 1.62em; margin-bottom: .67em }
+.ticket p + p { margin-top: 1em }
+.ticket .pill { font-size: max(.88em,16px); margin-top: 1.7em }
+.metro { display: flex; gap: .42em; align-items: center; flex-wrap: wrap }
+.metro svg { width: 1.2em }
+.metro span { color: #595858 }
+.price { border-left: 2px dashed #bbb9b3 }
+.price::before, .price::after {
+  position: absolute; content: ""; width: 2em; height: 2em; border-radius: 50%;
+  background: var(--orange); left: calc(-1em - 1px); top: -1em;
+}
+.price::after { top: auto; bottom: -1em }
+.barcode {
+  height: 3.15em; margin-top: 1.8em;
+  background: repeating-linear-gradient(to right, #141414 0 2px,transparent 2px 6px,#141414 6px 7px,transparent 7px 9px,#141414 9px 13px,transparent 13px 15px,#141414 15px 16px,transparent 16px 19px,#141414 19px 22px,transparent 22px 26px,#141414 26px 31px,transparent 31px 33px,#141414 33px 34px,transparent 34px 36px);
+}
+footer a { gap: .65em }
+#directions { scroll-margin-top: 38vh }
+@media (hover:hover) {
+  nav a:hover, footer a:not(.brand):hover { color:#cb3806 }
+  .hot:hover { color: white; background: var(--ink) }
+  .dark:hover { background: var(--orange); color: var(--ink) }
+  .pill:hover .ne { translate: 2px -2px }
+  .pill:hover .down { translate: 0 3px }
+}
+@media (max-width: 1020px) {
+  nav { gap: 1.9vw; font-size: 14px }
+  .masthead .pill { font-size: 14px; padding: 1em 1.15em; gap: .7em }
+  .issue { right: 9.5% }
+  .series-copy { width: 62% }
+  .series ul { font-size: 18px }
+  .series .art-layer img { bottom: 0; width: 112% }
+  .story-copy { padding-block: 48px }
+  .story-copy p { font-size: 17px }
+  .ticket { font-size: 16px }
+  .ticket .pill { padding-inline: 1.05em; gap: .55em }
+  .hero-art { top: 4%; width: 115% }
+}
+@media (max-width: 800px) {
+  :root { --nav-h: 72px; --strip: 46px }
+  .masthead { gap: 16px }
+  .masthead .pill { margin-left: auto }
+  .menu { display: grid; align-content: center; gap: 6px; justify-content: center; width: 44px; height: 44px; margin-right: -10px }
+  .menu span { background: currentColor; height: 2px; width: 25px; transition: transform .2s }
+  .menu[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg) }
+  .menu[aria-expanded=true] span + span { transform: translateY(-4px) rotate(-45deg) }
+  nav {
+    display: none; position: absolute; transform: none; grid-template-columns: 1fr;
+    left: calc(-1 * var(--space)); top: 100%; background: var(--paper); width: 100vw;
+    font-weight: 650; font-size: 24px; padding: 12px var(--space) 24px; gap: 0;
+    border-bottom: 1px solid; box-shadow: 0 15px 20px #0001;
+  }
+  nav.open { display: grid }
+  .spread { min-height: 480px }
+  .story h2 { font-size: 37px }
+  .story p { max-width: 32em }
+  .ticket { grid-template-columns: 1.2fr 1fr }
+  .ticket > div { padding: 30px }
+  .price { grid-column: 1/-1; border: 0; border-top: 2px dashed #bbb9b3 }
+  .price::before, .price::after { left: -1em; top: calc(-1em - 1px) }
+  .price::after { right: -1em; left: auto }
+  .barcode { position: absolute; right: 30px; top: 0; width: 30% }
+  .series h2 { font-size: 34px }
+  .series ul { font-size: 17px }
+  .section-head { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 24px }
+  .section-head p { max-width: 33em }
+  .hero-art { min-width: 410px }
+  .cover-copy p { font-size: 18px; max-width: 16em }
+  .location { margin-bottom: 20px }
+  .cover-copy .hot { padding: .85em 1.2em; gap: 1.2em; font-size: 16px }
+}
+@media (max-width: 680px) {
+  .masthead { gap: 12px }
+  .masthead .pill { font-size: 13px; padding: .88em 1.12em; gap: .6em }
+  .masthead .pill span:first-child { display: none }
+  .masthead .short { display: inline }
+  .brand { font-size: clamp(20px,5.9vw,29px) }
+  .spread { display: block; height: auto; min-height: 0 }
+  .cover-copy { padding-top: 7vw; width: 100% }
+  .location { font-size: 15px; margin-bottom: 4.7vw }
+  h1 { width: 92% }
+  .sticker { font-size: 4.7vw }
+  .cover-copy p { font-size: clamp(17px,4.7vw,24px); max-width: 18em; margin: 4.7vw 0 0; text-wrap: balance }
+  .cover-copy .hot { display: none }
+  .editorial { position: relative; inset: auto; height: clamp(84vw, 100svh - 94vw - 120px, 102vw); margin: 3.8vw -5.2vw 0 }
+  .hero-art { top: 0; min-width: 0; width: 99%; left: 10% }
+  .sun { width: 120%; top: 11%; left: -2% }
+  .issue { display: none }
+  .big { left: 5%; top: 2%; width: 8% }
+  .little { left: 11.6%; top: -1%; width: 3.6% }
+  .band { font-size: 15px; gap: 1.4em }
+  .band div { gap: 1.4em }
+  .visit { padding-block: 48px }
+  .art-section .wrap { display: flex; flex-direction: column }
+  .art-section h2 { font-size: clamp(34px,9vw,54px) }
+  .story-copy, .series-copy { width: 100%; padding: 46px 0 0 }
+  .story-copy { order: -1 }
+  .story p { font-size: 17px }
+  .art-layer, .series .art-layer { position: relative; overflow: hidden; width: 100vw; height: 69vw; inset: auto; margin-top: 20px }
+  .story .art-layer img { width: 80%; bottom: -52%; left: 0; clip-path: none }
+  .story .sun { width: 99%; left: -9%; bottom: -63% }
+  .story .big { top: 23% }
+  .series .art-layer { height: 61vw }
+  .series .art-layer img { width: 92%; left: 17%; bottom: -85%; clip-path: ellipse(60% 48% at 58% 50%) }
+  .series .sun { width: 99%; left: 10%; bottom: -81% }
+  .series .big { left: 10%; top: 30% }
+  .series .little { left: 17%; top: 25% }
+  .series ul { grid-template-columns: 1fr; gap: .55em; font-size: 20px; margin-block: 1.1em }
+  .visit h2 { font-size: clamp(36px,9.3vw,60px) }
+  .ticket { grid-template-columns: 1fr }
+  .ticket > div { padding: 26px 22px }
+  .ticket .schedule { padding-top: 10px }
+  .ticket .pill { padding-inline: 1.5em; gap: 1em }
+  .barcode { right: 22px }
+  footer { height: 88px }
+  #directions { scroll-margin-top: 180px }
+}
+@media (max-width: 380px) {
+  .masthead { gap: 4px }
+  .masthead .pill { font-size: 12px; padding-inline: .9em; gap: .33em }
+  .menu { width: 39px }
+  .menu span { width: 21px }
+  .ticket .pill { padding-inline: 1.1em }
+  .barcode { width: 22% }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important }
+}

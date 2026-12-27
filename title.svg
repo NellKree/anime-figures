@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 516 322" fill="#121213" fill-rule="evenodd">
+  <title>Выставка аниме-фигурок</title>
+  <defs>
+    <path id="v" d="M0 0h31Q60 0 60 24v5q0 15-13 19 15 3 15 21v6q0 25-28 25H0zm23 17v23h5q9 0 9-9v-6q0-8-9-8zm0 40v26h6q10 0 10-10v-6q0-10-10-10z"/>
+    <path id="y" d="M0 0h23v34h9q29 0 29 27v11q0 28-29 28H0zm23 52v30h6q9 0 9-10V62q0-10-9-10zM66 0h23v100H66z"/>
+    <path id="s" d="M62 38H39V28q0-11-8-11t-8 11v44q0 11 8 11t8-11V59h23v12q0 30-31 30T0 71V30Q0-1 31-1t31 31z"/>
+    <path id="t" d="M0 0h57v20H40v80H17V20H0z"/>
+    <path id="a" d="M0 100 17 0h34l17 100H44l-2-18H25l-2 18zm27-36h13l-6-47z"/>
+    <path id="k" d="M0 0h23v41h3L40 0h24L45 47l20 53H40L26 58h-3v42H0z"/>
+    <path id="n" d="M0 0h23v39h16V0h23v100H39V59H23v41H0z"/>
+    <path id="i" d="M0 0h22v56L41 0h22v100H41V44l-19 56H0z"/>
+    <path id="m" d="M0 0h31l10 57L51 0h30v100H60V41l-11 59H32L21 41v59H0z"/>
+    <path id="e" d="M0 0h54v19H23v21h27v19H23v22h32v19H0z"/>
+    <path id="f" d="M30 0h22v8h2q28 0 28 27v28q0 27-28 27h-2v10H30V90h-2Q0 90 0 63V35Q0 8 28 8h2zm0 25q-9 0-9 10v28q0 10 9 10zm22 0v48q9 0 9-10V35q0-10-9-10z"/>
+    <path id="g" d="M0 0h51v20H23v80H0z"/>
+    <path id="u" d="M0 0h24l10 48L42 0h23L44 77q-6 23-25 23H6V81h8q9 0 8-7z"/>
+    <path id="r" d="M0 0h33q28 0 28 27v13q0 27-28 27H23v33H0zm23 18v31h6q9 0 9-10V28q0-10-9-10z"/>
+    <path id="o" d="M0 30Q0-1 31-1q32 0 32 31v40q0 31-32 31Q0 101 0 70zm23-2v44q0 11 8 11 9 0 9-11V28q0-11-9-11-8 0-8 11z"/>
+  </defs>
+  <g transform="scale(.947 1)">
+    <use href="#v"/><use href="#y" x="67"/><use href="#s" x="161"/>
+    <use href="#t" x="226"/><use href="#a" x="276"/><use href="#v" x="349"/>
+    <use href="#k" x="414"/><use href="#a" x="478"/>
+  </g>
+  <g transform="translate(0 110) scale(1.02 1)">
+    <use href="#a"/><use href="#n" x="72"/><use href="#i" x="140"/>
+    <use href="#m" x="209"/><use href="#e" x="296"/><path d="M357 47h38v18h-38z"/>
+  </g>
+  <g transform="translate(0 220) scale(1.08 1)">
+    <use href="#f"/><use href="#i" x="87"/><use href="#g" x="156"/>
+    <use href="#u" x="209"/><use href="#r" x="278"/><use href="#o" x="343"/>
+    <use href="#k" x="412"/>
+  </g>
+</svg>
